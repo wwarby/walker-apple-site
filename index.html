@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walker Pro for Apple Watch: the walker's screen for your wrist</title>
+<meta name="description" content="Walker Pro turns your Apple Watch into a walker's instrument. Turn back by sunset, rain in the next hour, same walk last time, and over 100 fields, running beside Apple Workout, Komoot or AllTrails. With an iPhone app for setup, walk history and insights.">
+<meta name="theme-color" content="#1a1430">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Walker Pro for Apple Watch">
+<meta property="og:description" content="The walker's screen for your wrist. Turn back by sunset, rain in the next hour, and the story of every walk afterwards.">
+<meta property="og:image" content="https://wwarby.github.io/walker-pro-apple-site/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Walker Pro","operatingSystem":"watchOS, iOS","applicationCategory":"HealthApplication","description":"A walking sidecar for Apple Watch: rich live walk data and stats afterwards.","offers":[{"@type":"Offer","price":"5.99","priceCurrency":"GBP","name":"Annual"},{"@type":"Offer","price":"19.99","priceCurrency":"GBP","name":"Lifetime"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top" id="top">
+  <a class="brand" href="./" aria-label="Walker Pro home">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf73"/><stop offset=".6" stop-color="#ff8f4f"/><stop offset="1" stop-color="#ff6f8d"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg)"/><circle cx="43" cy="22" r="7" fill="#fff6df"/><path d="M6 50 L22 30 L31 40 L40 31 L58 50 Z" fill="#2a1630" opacity=".9"/><path d="M14 56 C24 48 30 52 36 46 S48 42 54 38" fill="none" stroke="#fff6df" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg>
+    <span>Walker Pro <small>for Apple Watch</small></span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#sidecar">How it works</a>
+    <a href="#fields">Fields</a>
+    <a href="#iphone">iPhone app</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+  <a class="btn sm" href="#pricing">Try it free</a>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow reveal">Walker Pro for Apple Watch</span>
+      <h1 id="hero-title" class="reveal" style="--d:.08s">Walk until the light <em>says&nbsp;so.</em></h1>
+      <p class="lede reveal" style="--d:.16s">The walker's screen your Apple Watch was missing. Walker Pro runs beside Apple Workout, Komoot or AllTrails and tells you what a walker needs to know: when to turn back before sunset, when the rain arrives, how much hill is left, and how today compares with last time.</p>
+      <div class="hero-cta reveal" style="--d:.24s">
+        <a class="btn" href="#pricing">Try 14 days free</a>
+        <a class="btn ghost" href="#fields">See the fields</a>
+      </div>
+      <p class="hero-note reveal" style="--d:.3s"><b>Coming soon</b> to the App Store, for Apple Watch and iPhone.</p>
+    </div>
+    <div class="hero-watch reveal" style="--d:.2s">
+      <div class="watch" id="heroWatch" role="img" aria-label="Walker Pro on an Apple Watch, cycling through its walk screen, turn back by, rain in the next hour and same walk last time">
+        <div class="band bt"></div><div class="band bb"></div>
+        <div class="case">
+          <span class="action"></span><span class="crown"></span><span class="button"></span>
+          <div class="screen">
+            <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+
+            <!-- Face 1: the walk -->
+            <div class="face on" data-caption="<b>Your walk,</b> in numbers big enough to read mid-stride">
+              <svg class="ring" viewBox="0 0 100 122" preserveAspectRatio="none" aria-hidden="true"><rect x="1.5" y="1.5" width="97" height="119" rx="22" ry="22" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2.4"/><rect id="zoneRing" x="1.5" y="1.5" width="97" height="119" rx="22" ry="22" fill="none" stroke="#ff9f43" stroke-width="2.4" stroke-linecap="round" pathLength="100" stroke-dasharray="62 100"/></svg>
+              <div class="bar"><span class="clock" data-clock>14:32</span><span>Zone 3</span></div>
+              <div style="margin-top:10%"><div class="lbl">Distance</div><div class="big"><span id="fDist">6.24</span><small>km</small></div></div>
+              <svg viewBox="0 0 200 40" style="margin-top:6%;height:16%" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="elev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf73" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf73" stop-opacity="0"/></linearGradient></defs><path d="M0 34 L18 30 L34 31 L52 22 L70 18 L86 20 L104 10 L118 8 L130 12 L130 40 L0 40Z" fill="url(#elev)"/><path d="M0 34 L18 30 L34 31 L52 22 L70 18 L86 20 L104 10 L118 8 L130 12" fill="none" stroke="#ffcf73" stroke-width="2"/><path d="M130 12 L146 6 L160 14 L176 24 L200 30" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="3 4"/><circle cx="130" cy="12" r="3.5" fill="#fff"/></svg>
+              <div class="row">
+                <div class="cell"><span class="lbl">Pace</span><span class="mid" id="fPace">14:12</span></div>
+                <div class="cell"><span class="lbl">Heart</span><span class="mid hr"><span class="beat">♥</span> <span id="fHr">112</span></span></div>
+                <div class="cell"><span class="lbl">Steps</span><span class="mid steps" id="fSteps">8,412</span></div>
+                <div class="cell"><span class="lbl">Ascent</span><span class="mid">286<span class="lbl"> m</span></span></div>
+              </div>
+            </div>
+
+            <!-- Face 2: turn back by -->
+            <div class="face" data-caption="<b>Turn back by:</b> the latest time to head home and still beat the sunset">
+              <div class="bar"><span class="clock" data-clock>14:32</span><span>☀ 16:01</span></div>
+              <svg viewBox="0 0 200 84" style="margin-top:6%" aria-hidden="true" class="sunarc">
+                <defs><linearGradient id="arcGrad" x1="0" x2="1"><stop offset="0" stop-color="#ffcf73"/><stop offset="1" stop-color="#ff6f8d"/></linearGradient></defs>
+                <path class="arc" d="M8 80 Q100 -24 192 80"/>
+                <path class="done" d="M8 80 Q100 -24 192 80" pathLength="100" stroke-dasharray="71 100"/>
+                <circle cx="148" cy="38" r="7" fill="#ffdf9a"/><circle cx="148" cy="38" r="14" fill="#ffcf73" opacity=".25"/>
+                <line x1="0" y1="80" x2="200" y2="80" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+              </svg>
+              <div class="lbl" style="margin-top:4%">Turn back by</div>
+              <div class="big gold">15:42</div>
+              <div class="note">Back at the car 15:58 at your pace. 3 minutes of daylight to spare.</div>
+            </div>
+
+            <!-- Face 3: rain in the next hour -->
+            <div class="face" data-caption="<b>Rain in the next hour,</b> minute by minute, with a tap on the wrist before it starts">
+              <div class="bar"><span class="clock" data-clock>14:32</span><span class="rainc">☂ 78%</span></div>
+              <div class="lbl" style="margin-top:10%">Rain starts in</div>
+              <div class="big rainc">12<small>min</small></div>
+              <div class="note">Light rain for 25 minutes, then clearing.</div>
+              <div class="rainbars" id="rainBars"></div>
+              <div class="rainaxis"><span>now</span><span>20</span><span>40</span><span>60</span></div>
+            </div>
+
+            <!-- Face 4: same walk, last time -->
+            <div class="face" data-caption="<b>Same walk, last time:</b> race the walker you were in November">
+              <div class="bar"><span class="clock" data-clock>14:32</span><span style="color:var(--moss)">Mam Tor loop</span></div>
+              <div class="lbl" style="margin-top:10%">vs last time</div>
+              <div class="big" style="color:var(--moss)">+2:14</div>
+              <div class="note">ahead of 4 November, at the same point on the route</div>
+              <div class="row" style="grid-template-columns:1fr 1fr">
+                <div class="cell"><span class="lbl">Summit in</span><span class="mid">0:38</span></div>
+                <div class="cell"><span class="lbl">To climb</span><span class="mid">164<span class="lbl"> m</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="watch-caption" id="watchCaption" aria-live="polite"><b>Your walk,</b> in numbers big enough to read mid-stride</p>
+    </div>
+  </div>
+
+  <div class="ridges" aria-hidden="true">
+    <svg viewBox="0 0 1440 420" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3f6e"/><stop offset="1" stop-color="#3a2347"/></linearGradient>
+        <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2448"/><stop offset="1" stop-color="#1e1530"/></linearGradient>
+        <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1429"/><stop offset="1" stop-color="#0b0a16"/></linearGradient>
+      </defs>
+      <path class="r" data-speed=".08" fill="url(#r1)" opacity=".85" d="M0 210 L120 150 L210 190 L330 110 L450 170 L560 120 L690 180 L800 100 L930 160 L1040 120 L1160 170 L1290 110 L1440 160 L1440 420 L0 420 Z"/>
+      <path class="r" data-speed=".16" fill="url(#r2)" d="M0 270 L140 220 L260 260 L380 200 L520 250 L640 215 L780 265 L900 210 L1030 250 L1150 205 L1300 245 L1440 220 L1440 420 L0 420 Z"/>
+      <path class="r" data-speed=".26" fill="url(#r3)" d="M0 330 C160 300 260 320 380 296 C520 268 640 318 780 300 C920 282 1040 316 1180 292 C1300 272 1380 290 1440 284 L1440 420 L0 420 Z"/>
+      <path class="r path-dash" data-speed=".26" fill="none" stroke="#ffcf73" stroke-width="3" stroke-linecap="round" opacity=".8" d="M420 420 C520 380 600 372 700 350 S880 322 960 304"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<div class="strip" aria-label="Works beside the apps you already use">
+  <p>Runs beside the apps you already use</p>
+  <div class="marquee" aria-hidden="true">
+    <span>Apple Workout</span><span>Komoot</span><span>AllTrails</span><span>Apple Maps</span><span>Footpath</span><span>OS Maps</span><span>Strava</span><span>WorkOutDoors</span>
+    <span>Apple Workout</span><span>Komoot</span><span>AllTrails</span><span>Apple Maps</span><span>Footpath</span><span>OS Maps</span><span>Strava</span><span>WorkOutDoors</span>
+  </div>
+</div>
+
+<!-- ================= SIDECAR ================= -->
+<section id="sidecar">
+  <div class="wrap sidecar">
+    <div>
+      <span class="eyebrow reveal">The sidecar</span>
+      <h2 class="reveal">Keep your map. <em>Add the walk.</em></h2>
+      <p class="lede reveal">Navigation apps are brilliant at the route and quiet about everything else. Workout apps were built for runners. Walker Pro sits beside whichever you use and gives you the one screen they leave out.</p>
+      <ul class="checks reveal">
+        <li><span><b>Your app records and navigates.</b> Apple Workout, Komoot or AllTrails carries on exactly as it does today, turn alerts and all.</span></li>
+        <li><span><b>Walker Pro shows the walk.</b> Live distance, pace, climb, heart rate, daylight and weather, laid out the way you like.</span></li>
+        <li><span><b>Nothing to juggle.</b> One tap starts it from a complication or the Action button. Walk with Apple Workout and Strava still gets your walk automatically.</span></li>
+        <li><span><b>Or let it record.</b> No other app? Walk mode records the walk itself and saves it to Apple Health.</span></li>
+      </ul>
+    </div>
+    <div class="layers reveal" aria-hidden="true">
+      <div class="layer back"><span class="tag">Underneath</span><strong>Your navigation app,<br>still recording</strong></div>
+      <div class="layer front">
+        <span class="tag">On top</span><strong>Walker Pro</strong>
+        <div class="mini">11.8<small> km</small></div>
+        <div class="minirow"><span><em>Turn back</em><b style="color:var(--gold)">15:42</b></span><span><em>Rain</em><b style="color:var(--rain)">none</b></span><span><em>Climb</em><b>412 m</b></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FIELDS BENTO ================= -->
+<section id="fields">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal">Walker fields</span>
+      <h2 class="reveal">Questions only a walker <em>would ask.</em></h2>
+      <p class="lede reveal">Over a hundred fields from the Walker Pro you know on Garmin, and a set of new ones that only Apple Watch makes possible.</p>
+    </div>
+
+    <div class="bento">
+      <article class="card hero-card reveal">
+        <span class="glow" style="background:#ff8f4f;right:-120px;top:-160px"></span>
+        <span class="new">New</span>
+        <span class="k">Daylight</span>
+        <div class="viz" style="display:flex;gap:28px;align-items:center;flex-wrap:wrap">
+          <div class="num" style="color:var(--gold)">15:42</div>
+          <svg viewBox="0 0 300 110" style="flex:1;min-width:220px" class="sunarc" aria-hidden="true">
+            <path class="arc" d="M10 100 Q150 -40 290 100"/>
+            <path class="done" d="M10 100 Q150 -40 290 100" pathLength="100" stroke-dasharray="74 100"/>
+            <circle cx="232" cy="54" r="9" fill="#ffdf9a"/><circle cx="232" cy="54" r="20" fill="#ffcf73" opacity=".2"/>
+            <line x1="0" y1="100" x2="300" y2="100" stroke="rgba(255,255,255,.2)"/>
+            <text x="10" y="94" fill="#a39cab" font-size="11" font-family="Inter">sunrise 08:04</text><text x="290" y="94" fill="#a39cab" font-size="11" font-family="Inter" text-anchor="end">sunset 16:01</text>
+          </svg>
+        </div>
+        <h3>Turn back by</h3>
+        <p>The latest moment to turn round and still finish in daylight, worked out from your own moving pace and the climb between you and the car. Alongside it: daylight left, finish time against sunset, and the next golden hour.</p>
+      </article>
+
+      <article class="card tall reveal" style="--d:.06s">
+        <span class="glow" style="background:#6ec8ff;left:-140px;bottom:-140px"></span>
+        <span class="new">New</span>
+        <span class="k">Weather</span>
+        <div class="num viz" style="color:var(--rain)">12<small>min</small></div>
+        <div class="rainbars" id="rainBars2" style="height:90px;margin-top:22px"></div>
+        <div class="rainaxis" style="font-size:11px"><span>now</span><span>+30</span><span>+60</span></div>
+        <h3>Rain in the next hour</h3>
+        <p>Minute-by-minute rain for where you are standing, with a tap on the wrist before it starts. Plus official weather warnings, wind, UV, feels-like temperature and a pressure-drop storm alert.</p>
+      </article>
+
+      <article class="card reveal" style="--d:.04s">
+        <span class="new">New</span>
+        <span class="k">History</span>
+        <div class="ghost-race" id="ghostRace">
+          <span class="lbls" style="top:0">Today</span><span class="lane a"></span><span class="dot me"></span>
+          <span class="lbls" style="top:32px">4 Nov</span><span class="lane b"></span><span class="dot then"></span>
+        </div>
+        <h3>Same walk, last time</h3>
+        <p>Walking a route you've done before? See whether you're ahead or behind, at the same point on the path.</p>
+      </article>
+
+      <article class="card reveal" style="--d:.08s">
+        <span class="k">Navigation</span>
+        <div class="compass" id="compass"><span class="needle"></span></div>
+        <h3>Back to the car</h3>
+        <p>Straight-line distance, bearing and time home at your pace, from wherever the walk started.</p>
+      </article>
+
+      <article class="card wide reveal">
+        <span class="k">Position</span>
+        <div class="gridref"><span>SK</span> 12345 83412</div>
+        <h3>Grid references, the walker's way</h3>
+        <p>Ordnance Survey, Irish grid, UTM and MGRS, ready to read out to a friend or a mountain rescue team. Latitude and longitude if you prefer.</p>
+      </article>
+
+      <article class="card wide reveal" style="--d:.06s">
+        <span class="k">Steps</span>
+        <div class="barlist">
+          <div><span>This walk</span><b style="--v:86%"></b><span>14,208</span></div>
+          <div><span>Typical day</span><b style="--v:52%"></b><span>8,560</span></div>
+        </div>
+        <h3>Steps, properly</h3>
+        <p>Steps this walk, cadence, steps per kilometre and today against your goal: the numbers Apple Workout leaves out.</p>
+      </article>
+
+      <article class="card half reveal">
+        <span class="k">Pace</span>
+        <div class="num viz">1:48<small>left</small></div>
+        <h3>Naismith time</h3>
+        <p>Walking time still to go for the distance and the climb ahead, the way hill walkers have worked it out for a century.</p>
+      </article>
+
+      <article class="card half reveal" style="--d:.04s">
+        <span class="k">Barometer</span>
+        <div class="press" aria-hidden="true"><i style="height:62%"></i><i style="height:64%"></i><i style="height:63%"></i><i style="height:60%"></i><i style="height:55%"></i><i class="warn" style="height:46%"></i><i class="warn" style="height:38%"></i><i class="warn" style="height:30%"></i></div>
+        <h3>Storm warning</h3>
+        <p>A fast pressure drop over three hours lights up a warning, long before the clouds do.</p>
+      </article>
+
+      <article class="card half reveal" style="--d:.08s">
+        <span class="k">Heart</span>
+        <svg viewBox="0 0 120 120" style="width:120px;margin-top:18px" aria-hidden="true">
+          <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#7ee0a8" stroke-width="12" pathLength="100" stroke-dasharray="34 100" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#ffcf73" stroke-width="12" pathLength="100" stroke-dasharray="28 100" stroke-dashoffset="-34" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="48" fill="none" stroke="#ff8f4f" stroke-width="12" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-62" transform="rotate(-90 60 60)"/>
+          <text x="60" y="66" text-anchor="middle" fill="#fff" font-size="20" font-weight="700" font-family="Inter">Z3</text>
+        </svg>
+        <h3>Zones in colour</h3>
+        <p>Heart rate zones as a ring around the screen edge, so effort reads at a glance.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEVER AWKWARD ================= -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow reveal">Never awkward</span>
+    <h2 class="reveal">Made for cold hands, <em>wet gloves</em> and steep&nbsp;stiles.</h2>
+    <div class="ease-grid">
+      <div class="ease reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg></div><h3>One tap to start</h3><p>From a complication, the Smart Stack or the Action button on Ultra. No menus before you've even left the car park.</p></div>
+      <div class="ease reveal" style="--d:.05s"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6v6H9z"/></svg></div><h3>Big controls</h3><p>Pause, lap and end are huge targets, and double tap changes page without touching the screen.</p></div>
+      <div class="ease reveal" style="--d:.1s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="M17 3l4 4"/></svg></div><h3>Always on</h3><p>A dimmed, glanceable version of your screen stays up with your wrist down, updated every second.</p></div>
+      <div class="ease reveal" style="--d:.15s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12h3l2-5 4 10 2-5h3"/></svg></div><h3>Haptics that mean something</h3><p>Distinct taps for laps, targets, rain on the way and a falling barometer. Eyes on the view, not the watch.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IPHONE COMPANION ================= -->
+<section id="iphone">
+  <div class="wrap companion">
+    <div>
+      <span class="eyebrow reveal">The iPhone app</span>
+      <h2 class="reveal">Set up in a minute. <em>Relive</em> every walk.</h2>
+      <p class="lede reveal">Design your watch screen on the big screen, with a live preview at your watch's exact size. Then come back after the walk for the story of it.</p>
+      <div class="tabs reveal" role="tablist" aria-label="iPhone app screens">
+        <button role="tab" aria-selected="true" aria-controls="pane-setup" id="tab-setup" data-pane="setup">Setup</button>
+        <button role="tab" aria-selected="false" aria-controls="pane-walks" id="tab-walks" data-pane="walks" tabindex="-1">Walks</button>
+        <button role="tab" aria-selected="false" aria-controls="pane-insights" id="tab-insights" data-pane="insights" tabindex="-1">Insights</button>
+      </div>
+      <div class="tabcopy" aria-live="polite">
+        <div data-copy="setup"><h3>Your screen, your way</h3><p>Pick a ready-made layout like Hill day, Dog walk or Town walk, or drag any of over a hundred fields into place. Changes reach your watch in seconds. Coming from Garmin? Paste your Walker Pro setup code and your layout comes with you.</p></div>
+        <div data-copy="walks" hidden><h3>Every walk, whoever recorded it</h3><p>Walks from Walker Pro, Apple Workout or Komoot, read from Apple Health, with splits, climbs, heart rate zones and steps per kilometre. Import a GPX route from Komoot or Garmin and send it to your watch.</p></div>
+        <div data-copy="insights" hidden><h3>The bigger picture</h3><p>Weekly, monthly and yearly distance, ascent and steps. Personal bests for your fastest kilometre, longest walk and biggest climb, and the streaks that get you out of the door.</p></div>
+      </div>
+    </div>
+
+    <div class="reveal" style="--d:.1s">
+      <div class="phone" aria-hidden="true">
+        <div class="scr">
+          <div class="island"></div>
+          <!-- Setup -->
+          <div class="pane on" id="pane-setup" role="tabpanel" aria-labelledby="tab-setup">
+            <h4>Hill day</h4><div class="sub">Apple Watch Ultra 3 · 49 mm</div>
+            <div class="watch preview-watch">
+              <div class="case"><span class="crown"></span><div class="screen">
+                <div class="face on" style="padding:10% 10% 8%">
+                  <div class="bar"><span class="clock" data-clock>14:32</span><span>☀ 15:42</span></div>
+                  <div style="margin-top:8%"><div class="lbl">Ascent</div><div class="big">412<small>m</small></div></div>
+                  <div class="row"><div class="cell"><span class="lbl">Grade</span><span class="mid">12%</span></div><div class="cell"><span class="lbl">Summit</span><span class="mid gold">0:38</span></div></div>
+                </div>
+              </div></div>
+            </div>
+            <div class="ptile"><span class="t">Layout</span><div class="chips"><span class="sel">Hill day</span><span>Dog walk</span><span>Town walk</span><span>Intervals</span><span>Classic</span></div></div>
+            <div class="ptile"><span class="t">Fields</span><div class="chips"><span class="sel">Ascent</span><span class="sel">Grade</span><span class="sel">Summit in</span><span>Turn back by</span><span>OS grid ref</span><span>Rain ahead</span><span>+ 96 more</span></div></div>
+          </div>
+          <!-- Walks -->
+          <div class="pane" id="pane-walks" role="tabpanel" aria-labelledby="tab-walks">
+            <h4>Walks</h4><div class="sub">December · 9 walks · 74.2 km</div>
+            <div class="ptile" style="padding:6px 14px">
+              <div class="walk-row"><svg class="route" viewBox="0 0 46 46"><path d="M10 34 C14 18 22 30 26 16 S36 12 36 26 C34 34 20 38 10 34Z" fill="none" stroke="#ffcf73" stroke-width="2"/></svg><div><b>Mam Tor loop</b><small>Sat · Apple Workout</small></div><div class="d">11.8 km<small>412 m</small></div></div>
+              <div class="walk-row"><svg class="route" viewBox="0 0 46 46"><path d="M8 30 C16 26 18 14 28 16 S38 30 30 34 C24 36 14 36 8 30Z" fill="none" stroke="#7ee0a8" stroke-width="2"/></svg><div><b>Canal and back</b><small>Thu · Walker Pro</small></div><div class="d">6.4 km<small>38 m</small></div></div>
+              <div class="walk-row"><svg class="route" viewBox="0 0 46 46"><path d="M12 12 L20 22 L16 30 L28 36 L34 24 L26 14Z" fill="none" stroke="#6ec8ff" stroke-width="2"/></svg><div><b>Dog walk, the woods</b><small>Wed · Walker Pro</small></div><div class="d">3.9 km<small>71 m</small></div></div>
+              <div class="walk-row" style="border:0"><svg class="route" viewBox="0 0 46 46"><path d="M8 24 C14 10 32 10 38 24 C32 38 14 38 8 24Z" fill="none" stroke="#ff8f4f" stroke-width="2"/></svg><div><b>Kinder Scout</b><small>Sun · Komoot</small></div><div class="d">17.2 km<small>684 m</small></div></div>
+            </div>
+            <div class="ptile"><span class="t">Mam Tor loop · splits</span>
+              <div class="chart" style="height:70px"><i style="--i:0;height:60%"></i><i style="--i:1;height:72%"></i><i style="--i:2;height:48%"></i><i style="--i:3;height:40%"></i><i style="--i:4;height:66%"></i><i style="--i:5;height:80%"></i><i style="--i:6;height:76%"></i><i class="cur" style="--i:7;height:88%"></i></div>
+            </div>
+          </div>
+          <!-- Insights -->
+          <div class="pane" id="pane-insights" role="tabpanel" aria-labelledby="tab-insights">
+            <h4>Insights</h4><div class="sub">2026 · 1,284 km walked</div>
+            <div class="ptile"><span class="t">Distance by month</span>
+              <div class="chart"><i style="--i:0;height:42%"></i><i style="--i:1;height:38%"></i><i style="--i:2;height:55%"></i><i style="--i:3;height:68%"></i><i style="--i:4;height:80%"></i><i style="--i:5;height:92%"></i><i style="--i:6;height:86%"></i><i style="--i:7;height:95%"></i><i style="--i:8;height:74%"></i><i style="--i:9;height:66%"></i><i style="--i:10;height:58%"></i><i class="cur" style="--i:11;height:40%"></i></div>
+              <div class="months"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+            </div>
+            <div class="kpis">
+              <div class="ptile"><span class="t">Streak</span><b>23 days</b><small>Best ever</small></div>
+              <div class="ptile"><span class="t">Ascent</span><b>18,420 m</b><small>2× Everest</small></div>
+              <div class="ptile"><span class="t">Fastest km</span><b>8:41</b><small>New PB in May</small></div>
+              <div class="ptile"><span class="t">Longest</span><b>27.3 km</b><small>Edale skyline</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NUMBERS ================= -->
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="numbers reveal">
+      <div><b data-count="100">100+</b><span>fields to choose from</span></div>
+      <div><b data-count="5">5</b><span>layouts for every screen size</span></div>
+      <div><b data-count="20">20</b><span>fields new to Apple Watch</span></div>
+      <div><b data-count="28">28</b><span>languages</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HEALTH & PRIVACY ================= -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow reveal">Health and privacy</span>
+    <h2 class="reveal">Your walks stay <em>yours.</em></h2>
+    <div class="trust">
+      <div class="reveal"><h3>Apple Health is the hub</h3><p>Every walk saves to Apple Health with its route, heart rate and steps. Walk with Apple Workout and Strava picks it up as usual; walk in Walker Pro and you can upload to Strava directly.</p></div>
+      <div class="reveal" style="--d:.06s"><h3>No account, no cloud of ours</h3><p>No sign-up, no tracking, no ads. Your walks live in Apple Health on your own devices, and your settings sync through your own iCloud.</p></div>
+      <div class="reveal" style="--d:.12s"><h3>Garmin too</h3><p>Export any walk as a FIT file for Garmin Connect, with a step-by-step guide to importing it. Read our <a href="privacy/">privacy policy</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GARMIN BRIDGE ================= -->
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="bridge reveal">
+      <div>
+        <span class="eyebrow">From Garmin to Apple</span>
+        <h2>Bring your Walker Pro <em>screen with you.</em></h2>
+        <p>Already use Walker Pro on a Garmin watch? Paste your setup code into the iPhone app and the same layout, the same fields and the same progress bars appear on your Apple Watch.</p>
+      </div>
+      <div class="code" aria-label="Example setup code">AQEDBAoSFCMoKzI3PHk</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal">Pricing</span>
+      <h2 class="reveal">Less than a <em>pub lunch.</em> Once a year.</h2>
+      <p class="lede reveal">Try everything free for 14 days, on your watch and your phone. One purchase covers both.</p>
+    </div>
+    <div class="plans">
+      <div class="plan best reveal">
+        <span class="ribbon">14 days free</span>
+        <h3>Annual</h3>
+        <div class="price">£5.99<small>a year</small></div>
+        <p class="per">That's 50p a month. Cancel any time in your App Store settings.</p>
+        <ul>
+          <li>Every field and layout, including rain, daylight and history fields</li>
+          <li>iPhone setup, walk history and insights</li>
+          <li>GPX routes, Strava upload and FIT export</li>
+          <li>New fields through the year</li>
+        </ul>
+        <a class="btn" href="#top">Start free trial</a>
+      </div>
+      <div class="plan reveal" style="--d:.06s">
+        <h3>Lifetime</h3>
+        <div class="price">£19.99<small>once</small></div>
+        <p class="per">For walkers who'd rather not subscribe. Pay once, keep it.</p>
+        <ul>
+          <li>Everything in Annual, for good</li>
+          <li>Every future update included</li>
+          <li>Same app on every watch and iPhone you own</li>
+          <li>No renewals to remember</li>
+        </ul>
+        <a class="btn ghost" href="#top">Buy once</a>
+      </div>
+    </div>
+    <p class="fine">UK prices including VAT. Prices in other countries are set by the App Store. Coming soon: buttons will link to the App Store at launch.</p>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow reveal">Questions</span><h2 class="reveal">Good to know <em>before you go.</em></h2></div>
+    <div class="faq reveal">
+      <details><summary>Do I need another app to use Walker Pro?</summary><p>No. Walker Pro can record a walk on its own in Walk mode and save it to Apple Health. But it's designed to run beside Apple Workout, Komoot, AllTrails or whichever app you already trust, so you don't have to give anything up.</p></details>
+      <details><summary>Does it have maps or plan routes?</summary><p>No, on purpose. Navigation apps already do that brilliantly. Import a GPX route from Komoot, Garmin Connect or any planner and Walker Pro uses it for distance to go, height to climb and off-course warnings, while your map app keeps navigating.</p></details>
+      <details><summary>Which Apple Watch do I need?</summary><p>An Apple Watch running watchOS 26 or later, paired with an iPhone. Rain in the next hour needs a data connection on the watch or phone. Ultra owners get the Action button and depth fields too.</p></details>
+      <details><summary>Will it sync to Strava and Garmin Connect?</summary><p>Walks recorded by Apple Workout reach Strava through Apple Health as normal. Walks recorded by Walker Pro can upload to Strava directly. Garmin Connect doesn't accept uploads from other apps, so Walker Pro exports a FIT file and shows you how to import it.</p></details>
+      <details><summary>What happens to my data?</summary><p>It stays on your devices. Walks are saved to Apple Health and settings sync through your own iCloud. We don't run accounts, analytics or ads. The details are in our <a href="privacy/">privacy policy</a>.</p></details>
+      <details><summary>I already use Walker Pro on Garmin. Do I pay again?</summary><p>The Apple Watch app is a separate app with its own price, because it's a separate build with the iPhone app and new fields. Your Garmin setup code still works, so your screen moves over in a minute.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINALE ================= -->
+<section class="finale">
+  <div class="wrap">
+    <div class="moon reveal" aria-hidden="true"></div>
+    <h2 class="reveal">Back before dark. <em>Every time.</em></h2>
+    <p class="lede reveal">Walker Pro for Apple Watch and iPhone. Coming soon to the App Store.</p>
+    <div class="hero-cta reveal"><a class="btn" href="#pricing">Try 14 days free</a><a class="btn ghost" href="support/">Get in touch</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="url(#lg)"/><circle cx="43" cy="22" r="7" fill="#fff6df"/><path d="M6 50 L22 30 L31 40 L40 31 L58 50 Z" fill="#2a1630" opacity=".9"/></svg><span>Walker Pro</span></a>
+    <nav aria-label="Footer">
+      <a href="support/">Support</a>
+      <a href="privacy/">Privacy</a>
+      <a href="https://walker-pro.wwarby.com">Walker Pro for Garmin</a>
+    </nav>
+    <p class="legal">© 2026 William Warby. Apple, Apple Watch, iPhone and Apple Health are trademarks of Apple Inc. Other product names are trademarks of their owners and are mentioned only to describe compatibility; Walker Pro is not affiliated with or endorsed by them. Screens shown are design previews.</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

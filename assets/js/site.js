@@ -1,0 +1,146 @@
+// Walker Pro marketing site: scroll sky, reveals, the live watch demo and the iPhone tabs. No tracking, no cookies.
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  // ---------- Sky: golden hour at the top of the page, night at the bottom ----------
+  const header = $(".top");
+  const ridges = $$(".ridges .r");
+  let ticking = false;
+  function onScroll() {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const y = scrollY;
+    root.style.setProperty("--p", Math.min(1, y / max).toFixed(4));
+    root.style.setProperty("--hero", Math.min(1, y / innerHeight).toFixed(4));
+    if (header) header.classList.toggle("scrolled", y > 40);
+    if (!reduce && y < innerHeight * 1.2) {
+      for (const r of ridges) r.style.transform = `translateY(${(y * parseFloat(r.dataset.speed || 0)).toFixed(1)}px)`;
+    }
+    ticking = false;
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+
+  // ---------- Reveal on scroll ----------
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }) : null;
+  for (const el of $$(".reveal")) io ? io.observe(el) : el.classList.add("in");
+
+  // ---------- Clock on every watch face ----------
+  const clocks = $$("[data-clock]");
+  function tickClock() {
+    const d = new Date();
+    const t = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    for (const c of clocks) c.textContent = t;
+  }
+  tickClock(); setInterval(tickClock, 10000);
+
+  // ---------- Rain bars: a light shower arriving in 12 minutes ----------
+  function rain(el, n) {
+    if (!el) return;
+    el.innerHTML = "";
+    for (let i = 0; i < n; i++) {
+      const m = (i / n) * 60;
+      let v = 0;
+      if (m >= 12 && m < 37) v = Math.sin(((m - 12) / 25) * Math.PI) * (0.75 + 0.25 * Math.sin(m * 1.7));
+      const bar = document.createElement("i");
+      bar.style.height = `${Math.max(3, v * 100)}%`;
+      if (v === 0) bar.style.background = "rgba(255,255,255,.12)";
+      el.append(bar);
+    }
+  }
+  rain($("#rainBars"), 30);
+  rain($("#rainBars2"), 40);
+
+  // ---------- The hero watch: live numbers and pages that turn with the crown ----------
+  const watch = $("#heroWatch");
+  if (watch) {
+    const faces = $$(".face", watch);
+    const dots = $$(".dots i", watch);
+    const crown = $(".crown", watch);
+    const caption = $("#watchCaption");
+    let page = 0;
+    function show(i) {
+      page = (i + faces.length) % faces.length;
+      faces.forEach((f, k) => f.classList.toggle("on", k === page));
+      dots.forEach((d, k) => d.classList.toggle("on", k === page));
+      if (caption) caption.innerHTML = faces[page].dataset.caption || "";
+      crown.classList.add("turn"); setTimeout(() => crown.classList.remove("turn"), 450);
+    }
+    let timer = reduce ? null : setInterval(() => show(page + 1), 4200);
+    watch.style.cursor = "pointer";
+    watch.tabIndex = 0;
+    const next = () => { show(page + 1); if (timer) { clearInterval(timer); timer = setInterval(() => show(page + 1), 6000); } };
+    watch.addEventListener("click", next);
+    watch.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); next(); } });
+
+    // Live walk numbers
+    let dist = 6.24, steps = 8412, hr = 112;
+    const fDist = $("#fDist"), fSteps = $("#fSteps"), fHr = $("#fHr"), fPace = $("#fPace"), ring = $("#zoneRing");
+    if (!reduce) setInterval(() => {
+      dist += 0.002 + Math.random() * 0.0015;
+      steps += 2 + Math.round(Math.random() * 2);
+      hr = Math.max(98, Math.min(134, hr + Math.round((Math.random() - 0.5) * 4)));
+      const pace = 13.6 + Math.random() * 1.2;
+      fDist.textContent = dist.toFixed(2);
+      fSteps.textContent = steps.toLocaleString("en-GB");
+      fHr.textContent = hr;
+      fPace.textContent = `${Math.floor(pace)}:${String(Math.round((pace % 1) * 60)).padStart(2, "0")}`;
+      const zone = hr < 105 ? ["#7ee0a8", 38] : hr < 120 ? ["#ffcf73", 58] : ["#ff8f4f", 78];
+      ring.setAttribute("stroke", zone[0]);
+      ring.setAttribute("stroke-dasharray", `${zone[1]} 100`);
+    }, 1000);
+  }
+
+  // ---------- Fields: race against last time, and the compass ----------
+  const race = $("#ghostRace");
+  const compass = $("#compass");
+  if (race || compass) {
+    const fio = new IntersectionObserver((es) => {
+      for (const e of es) {
+        if (!e.isIntersecting) continue;
+        if (e.target === race) { $(".me", race).style.left = "8%"; $(".then", race).style.left = "8%"; setTimeout(() => { $(".me", race).style.left = "78%"; $(".then", race).style.left = "61%"; }, 200); }
+        if (e.target === compass) { compass.style.setProperty("--deg", "0deg"); setTimeout(() => compass.style.setProperty("--deg", "218deg"), 250); }
+        fio.unobserve(e.target);
+      }
+    }, { threshold: 0.6 });
+    if (race && !reduce) fio.observe(race);
+    if (compass && !reduce) fio.observe(compass);
+  }
+
+  // ---------- iPhone tabs ----------
+  const tabs = $$('[role="tab"]');
+  function select(tab) {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      $("#pane-" + t.dataset.pane).classList.toggle("on", on);
+      $(`[data-copy="${t.dataset.pane}"]`).hidden = !on;
+    }
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { select(t); stopAuto(); });
+    t.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); stopAuto(); }
+    });
+  });
+  let auto = null;
+  function stopAuto() { if (auto) clearInterval(auto); auto = false; }
+  const phone = $(".phone");
+  if (phone && tabs.length && !reduce) {
+    const pio = new IntersectionObserver((es) => {
+      if (es[0].isIntersecting && auto === null) {
+        let k = 0;
+        auto = setInterval(() => { k = (k + 1) % tabs.length; select(tabs[k]); }, 5000);
+        pio.disconnect();
+      }
+    }, { threshold: 0.5 });
+    pio.observe(phone);
+  }
+})();
