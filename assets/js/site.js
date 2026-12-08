@@ -144,3 +144,21 @@
     pio.observe(phone);
   }
 })();
+
+// ---------- Year heatmap: a believable year of walks, more in summer ----------
+(() => {
+  const heat = document.getElementById("heat");
+  if (!heat) return;
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const cols = ["rgba(255,255,255,.06)", "rgba(255,207,115,.25)", "rgba(255,207,115,.5)", "rgba(255,143,79,.75)", "#ff8f4f"];
+  let html = "";
+  for (let d = 0; d < 52 * 7; d++) {
+    const season = 0.45 + 0.35 * Math.sin(((d / 364) * 2 - 0.5) * Math.PI);
+    const weekend = d % 7 >= 5 ? 0.25 : 0;
+    const r = rnd();
+    const level = r < 1 - season - weekend * 0.5 ? 0 : Math.min(4, 1 + Math.floor(rnd() * (2 + weekend * 8 + season * 2)));
+    html += `<i style="background:${cols[level]}"></i>`;
+  }
+  heat.innerHTML = html;
+})();

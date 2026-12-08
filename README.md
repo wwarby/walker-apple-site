@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 
 | Path | What |
 | --- | --- |
-| `index.html` | Home page: hero with a live watch demo, the sidecar idea, walker fields, the iPhone app, pricing and FAQ |
+| `index.html` | Home page: hero with a live watch demo, the sidecar idea, multiple screens and densities, walker fields, Find nearby, the iPhone app, after-the-walk insights, pricing and FAQ |
 | `privacy/` | Privacy policy (App Store privacy policy URL) |
 | `support/` | Support page and contact (App Store support URL) |
 | `404.html` | Not found page |
