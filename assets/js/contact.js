@@ -5,8 +5,8 @@
 // nothing from other domains (the privacy policy says so).
 (() => {
   const ENDPOINT = "https://walker-apple-api.wwarby.com/contact";
-  // The invisible Turnstile widget for walker-apple.wwarby.com. "PENDING" until the widget is created (README).
-  const TURNSTILE_SITE_KEY = "PENDING";
+  // The invisible Turnstile widget "Walker (Apple Watch) contact form" for walker-apple.wwarby.com (README).
+  const TURNSTILE_SITE_KEY = "0x4AAAAAAGnyZOqMzeELGKxR";
   // Cloudflare's test key, which always passes, for previews on this computer (the real key only works on the site)
   const TEST_SITE_KEY = "1x00000000000000000000AA";
   const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);

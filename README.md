@@ -47,11 +47,10 @@ Tests for both routes, with Turnstile, Resend and the rate limiter faked: `cd co
 ### Deploying
 
 The Worker is `walker-apple-contact` on William's Cloudflare account; its settings are in `contact-worker/wrangler.jsonc`.
-The first deploy needs:
+It is deployed and live at `walker-apple-api.wwarby.com` (a Worker custom domain). It depends on:
 
-1. An invisible ("Invisible" mode) Turnstile widget, "Walker contact form", for hostname `walker-apple.wwarby.com`. Put
-   its site key in `TURNSTILE_SITE_KEY` in `assets/js/contact.js` (it says `PENDING` until then, and the live form can't
-   send without it).
+1. The invisible Turnstile widget "Walker (Apple Watch) contact form" for hostname `walker-apple.wwarby.com`, whose site
+   key is `TURNSTILE_SITE_KEY` in `assets/js/contact.js`.
 2. `walker-apple-site@wwarby.com` can send through Resend (the wwarby.com sending domain).
 3. Its two secrets: `npx wrangler secret put TURNSTILE_SECRET` (the widget's secret key) and
    `npx wrangler secret put RESEND_API_KEY` (a Resend key with sending access for wwarby.com). They stay set between
