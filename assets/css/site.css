@@ -504,3 +504,71 @@ footer a:hover { color: #fff; }
 .free-note { max-width: 900px; margin: 22px auto 0; padding: 18px 24px; border-radius: 20px; border: 1px dashed var(--line-2); text-align: center; color: var(--soft); }
 .free-note b { color: var(--text); }
 .card .new.free { background: transparent; color: var(--moss); box-shadow: inset 0 0 0 1px rgba(126, 224, 168, .6); }
+
+/* ---------- Support page contact form ---------- */
+.contact-form, .contact-sent { margin: 28px 0 8px; padding: clamp(20px, 4vw, 32px); border-radius: 24px; border: 1px solid var(--line-2); background: linear-gradient(170deg, rgba(255, 207, 115, .06), rgba(255, 255, 255, .03)); }
+.contact-form { display: grid; gap: 22px; }
+.contact-form[hidden], .contact-sent[hidden], .file-list[hidden] { display: none; }
+.contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+@media (max-width: 640px) { .contact-form .form-row { grid-template-columns: 1fr; } }
+.form-field { display: grid; gap: 8px; min-width: 0; align-content: start; }
+.form-field > label, .form-field > .label, .kinds legend { color: var(--text); font-size: 16px; font-weight: 600; }
+.opt { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.contact-form input[type="text"], .contact-form input[type="email"], .contact-form textarea {
+  width: 100%; min-height: 50px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line-2);
+  background: #0e0d1d; color: var(--text); font: 400 17px/1.4 var(--sans); transition: border-color .15s, background .15s;
+}
+.contact-form textarea { min-height: 160px; resize: vertical; line-height: 1.55; }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: #8a8494; }
+.contact-form input:hover, .contact-form textarea:hover { border-color: rgba(255, 240, 220, .34); }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: none; border-color: var(--gold); background: #0b0a18; box-shadow: 0 0 0 3px rgba(255, 207, 115, .22); }
+.contact-form input[aria-invalid], .contact-form textarea[aria-invalid] { border-color: #ff7a6b; }
+.contact-form .hint { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 0; }
+@media (min-width: 641px) { .contact-form .hint { font-size: 15px; } }
+.kinds { margin: 0; padding: 0; border: 0; min-width: 0; }
+.kinds legend { padding: 0; margin-bottom: 10px; }
+.kind-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 480px) { .kind-options { grid-template-columns: 1fr; } }
+.kind-options label { position: relative; }
+.kind-options input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.kind-options span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .04); color: var(--soft); font-size: 16px; font-weight: 500; text-align: center; cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+.kind-options label:hover span { border-color: rgba(255, 240, 220, .34); color: #fff; }
+.kind-options input:checked + span { color: #1d0d00; font-weight: 600; border-color: transparent; background: linear-gradient(135deg, var(--gold), var(--ember)); }
+.kind-options input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
+.kinds[aria-invalid] .kind-options span { border-color: #ff7a6b; }
+.drop { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 76px; padding: 14px 18px;
+  border: 1.5px dashed var(--line-2); border-radius: 16px; background: rgba(255, 255, 255, .025); color: var(--soft); text-align: center;
+  cursor: pointer; transition: border-color .15s, background .15s; }
+.drop:hover, .drop.over { border-color: var(--ember); background: rgba(255, 143, 79, .08); }
+.drop:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 3px; }
+.drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.drop svg { width: 22px; height: 22px; flex: none; color: var(--gold); }
+.drop { font-size: 16px; }
+.drop strong { color: var(--text); font-weight: 600; }
+.drop .drop-or { color: var(--muted); }
+@media (hover: none) { .drop .drop-or { display: none; } }
+.file-list { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 6px; }
+.doc .file-list li { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0; padding: 4px 4px 4px 14px; border-radius: 12px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); color: var(--text); font-size: 16px; }
+.file-list .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-list .size { flex: none; color: var(--muted); font-size: 15px; }
+@media (max-width: 640px) { .file-list .size { font-size: 16px; } }
+.file-list .remove { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--soft); cursor: pointer; }
+.file-list .remove:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.file-list .remove svg { width: 16px; height: 16px; }
+.honeypot { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; }
+.turnstile:empty { display: none; }
+.form-error { margin: 0; padding: 12px 16px; border-radius: 14px; color: #ffe0da; background: rgba(255, 90, 71, .12); border: 1px solid rgba(255, 110, 95, .45); font-size: 16px; line-height: 1.5; }
+.form-error[hidden] { display: none; }
+.form-error a { color: #fff; font-weight: 600; display: inline-block; padding: 12px 0; margin: -12px 0; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.form-actions .btn { min-height: 50px; padding: 14px 26px; font-size: 16px; }
+.form-actions .btn:disabled { cursor: progress; opacity: .75; transform: none; }
+.form-actions .hint { flex: 1 1 16em; }
+@media (max-width: 640px) { .form-actions .btn { width: 100%; } }
+.contact-sent { display: flex; gap: 18px; align-items: flex-start; }
+.contact-sent:focus { outline: none; }
+.contact-sent > svg { flex: none; width: 44px; height: 44px; padding: 10px; border-radius: 50%; color: #0b1a12; background: var(--moss); box-shadow: 0 0 30px -6px rgba(126, 224, 168, .7); }
+.doc .contact-sent h3 { margin: 6px 0 8px; font-size: 24px; }
+.contact-sent p { margin: 0 0 8px; }
+button.link { min-height: 44px; border: 0; padding: 0; background: none; color: var(--gold); font: 600 16px/1.4 var(--sans); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+button.link:hover { color: #fff; }

@@ -34,7 +34,7 @@
     <h1 style="margin-top:18px">How can we <em>help?</em></h1>
     <p class="updated">Walker for Apple Watch and iPhone.</p>
 
-    <div class="contact-card"><p>Found a bug, have an idea or stuck on something? Email and you'll hear back from the person who makes the app.</p><a class="btn" href="mailto:walker-pro@wwarby.com?subject=Walker%20Pro%20for%20Apple%20Watch">Email support</a></div>
+    <div class="contact-card"><p>Found a bug, have an idea or stuck on something? Write to us and you'll hear back from the person who makes the app.</p><a class="btn" href="#contact">Get in touch</a></div>
 
     <h2>Getting started</h2>
     <h3>Start a walk</h3>
@@ -60,8 +60,81 @@
     <h3>Managing your subscription</h3>
     <p>Subscriptions are managed by Apple. On your iPhone, open Settings, tap your name, then Subscriptions. To restore a purchase on a new device, open Settings in Walker on your iPhone and tap Restore purchases.</p>
 
+    <h2 id="contact">Get in touch</h2>
+    <p>Tell us what's happening and we'll take a look. The more you can tell us about what you did and what you saw, the quicker we can help.</p>
+    <form class="contact-form" id="contact-form" novalidate>
+      <fieldset class="kinds" id="contact-kind">
+        <legend>What's it about?</legend>
+        <div class="kind-options">
+          <label><input type="radio" name="kind" value="bug" required><span>A problem</span></label>
+          <label><input type="radio" name="kind" value="idea"><span>An idea</span></label>
+          <label><input type="radio" name="kind" value="question"><span>A question</span></label>
+        </div>
+      </fieldset>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="contact-name">Name <span class="opt">optional</span></label>
+          <input type="text" id="contact-name" name="name" autocomplete="name" maxlength="100">
+        </div>
+        <div class="form-field">
+          <label for="contact-email">Email <span class="opt">optional</span></label>
+          <input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" maxlength="254" aria-describedby="contact-email-hint">
+          <p class="hint" id="contact-email-hint">We can only reply if you include it.</p>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="contact-device">Watch and iPhone <span class="opt">optional</span></label>
+        <input type="text" id="contact-device" name="device" maxlength="100" placeholder="e.g. Series 10, iPhone 16">
+      </div>
+      <div class="form-field">
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows="6" maxlength="10000" required placeholder="What happened, or what would you like Walker to do?"></textarea>
+      </div>
+      <div class="form-field">
+        <span class="label" id="contact-files-label">Attachments <span class="opt">optional</span></span>
+        <label class="drop" for="contact-files">
+          <input type="file" id="contact-files" multiple accept="image/*,video/mp4,video/quicktime,video/webm,.heic,.heif,.pdf,.txt,.log,.csv,.json,.fit,.gpx,.tcx,.zip" aria-describedby="contact-files-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg>
+          <span><strong>Add screenshots or files</strong> <span class="drop-or">or drop them here</span></span>
+        </label>
+        <p class="hint" id="contact-files-hint">Up to 5 files, 10 MB in all: screenshots, screen recordings, PDFs, GPX or FIT files.</p>
+        <ul class="file-list" id="contact-file-list" aria-labelledby="contact-files-label" hidden></ul>
+      </div>
+      <div class="honeypot" aria-hidden="true">
+        <label for="contact-website">Website</label>
+        <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="turnstile" id="contact-turnstile"></div>
+      <div class="form-error" id="contact-error" role="alert" hidden></div>
+      <div class="form-actions">
+        <button class="btn" type="submit" id="contact-send"><span>Send message</span></button>
+        <p class="hint">Sent to us by email, used only to reply. See the <a href="../privacy/#contact-form">privacy policy</a>.</p>
+      </div>
+    </form>
+    <div class="contact-sent" id="contact-sent" tabindex="-1" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      <div>
+        <h3>Thanks, your message is on its way.</h3>
+        <p data-when="reply">You'll hear back by email from the person who makes Walker.</p>
+        <p data-when="no-reply" hidden>You didn't leave an email address, so we can't reply, but every message is read.</p>
+        <button class="link" type="button" id="contact-again">Send another message</button>
+      </div>
+    </div>
+    <div hidden id="contact-messages">
+      <span data-error="required">Please choose what it's about and write a message.</span>
+      <span data-error="email">That email address doesn't look right. Check it, or leave it blank.</span>
+      <span data-error="too_big">You can attach up to 5 files, 10 MB in all.</span>
+      <span data-error="type">That kind of file can't be attached. Try a screenshot, photo, video, PDF, text, GPX or FIT file.</span>
+      <span data-error="captcha">We couldn't check that you're not a bot. Please try again, or email us at <a href="mailto:walker-pro@wwarby.com">walker-pro@wwarby.com</a>.</span>
+      <span data-error="rate">That's a lot of messages in a minute. Please wait a moment and try again.</span>
+      <span data-error="failed">Sorry, your message couldn't be sent. Please try again, or email us at <a href="mailto:walker-pro@wwarby.com">walker-pro@wwarby.com</a>.</span>
+      <span data-error="offline">Your message couldn't be sent: check your connection and try again, or email us at <a href="mailto:walker-pro@wwarby.com">walker-pro@wwarby.com</a>.</span>
+      <span data-msg="sending">Sending…</span>
+      <span data-msg="remove">Remove</span>
+    </div>
+
     <h2>Privacy</h2>
-    <p>Walker has no account and collects no personal data. Read the full <a href="../privacy/">privacy policy</a>.</p>
+    <p>Walker has no account and collects no personal data. Messages you send us are used only to reply. Read the full <a href="../privacy/">privacy policy</a>.</p>
   </div>
 </main>
 
@@ -78,5 +151,6 @@
   </div>
 </footer>
 <script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/contact.js" defer></script>
 </body>
 </html>
