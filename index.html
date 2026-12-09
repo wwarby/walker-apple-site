@@ -37,7 +37,7 @@
     <a href="#insights">Insights</a>
     <a href="#pricing">Pricing</a>
   </nav>
-  <a class="btn sm" href="#pricing">Try it free</a>
+  <a class="btn sm" href="#pricing">Get it free</a>
 </header>
 
 <main id="main">
@@ -224,8 +224,71 @@
       </figure>
     </div>
     <ul class="pills reveal">
-      <li>Add, remove and reorder screens on your iPhone</li><li>Airy, balanced or packed, screen by screen</li><li>Flick, Digital Crown or double tap to move on</li><li>Graph and route screens too</li>
+      <li>Up to four screens free, as many as you like with Plus</li><li>Add, remove and reorder screens on your iPhone</li><li>Airy, balanced or packed, screen by screen</li><li>Flick, Digital Crown or double tap to move on</li><li>Progress bars and live charts on any screen</li>
     </ul>
+  </div>
+</section>
+
+<!-- ================= BARS AND CHARTS ================= -->
+<section id="charts">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal">Bars and charts</span> <span class="plus-tag reveal">Plus</span>
+      <h2 class="reveal">Watch the goal <em>fill up.</em></h2>
+      <p class="lede reveal">Give any screen two progress bars, a ring of progress round the edge of the screen, and a live chart of the walk so far. Pick the measure, set the goal on your iPhone and see it in the live preview.</p>
+    </div>
+    <div class="density reveal" role="group" aria-label="Three example screens with progress bars, edge rings and charts">
+      <figure>
+        <div class="watch mini-watch"><div class="band bt"></div><div class="band bb"></div><div class="case"><span class="crown"></span><div class="screen">
+          <svg class="edge" viewBox="0 0 100 122" preserveAspectRatio="none" aria-hidden="true"><rect x="1.6" y="1.6" width="96.8" height="118.8" rx="21" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/><rect x="1.6" y="1.6" width="96.8" height="118.8" rx="21" fill="none" stroke="url(#edgeSmooth)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="58 100"/><defs><linearGradient id="edgeSmooth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b39bff"/><stop offset="1" stop-color="#7b6cff"/></linearGradient></defs></svg>
+          <div class="face on">
+            <div class="bar"><span class="clock" data-clock>14:32</span><span style="color:#b39bff">Climb</span></div>
+            <div style="margin-top:6%"><div class="lbl">Ascent</div><div class="mid" style="font-size:calc(var(--w) * .15)">412<span class="lbl"> / 700 m</span></div></div>
+            <div class="pbar smooth" style="--v:59%;--c:#b39bff"><i></i></div>
+            <div class="chart-band"><div class="lbl">Elevation <b>517 m</b></div>
+              <svg viewBox="0 0 200 50" preserveAspectRatio="none"><defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b39bff" stop-opacity=".6"/><stop offset="1" stop-color="#b39bff" stop-opacity="0"/></linearGradient></defs><path d="M0 46 C30 44 50 40 70 34 S110 24 130 18 S170 10 200 6 L200 50 L0 50Z" fill="url(#ar)"/><path d="M0 46 C30 44 50 40 70 34 S110 24 130 18 S170 10 200 6" fill="none" stroke="#b39bff" stroke-width="2.4"/><circle cx="198" cy="6" r="3.5" fill="#fff"/></svg>
+            </div>
+          </div>
+        </div></div></div>
+        <figcaption><b>Smooth</b>A lit gauge. Here the edge fills as you climb towards today's 700 metres, over an elevation chart.</figcaption>
+      </figure>
+      <figure>
+        <div class="watch mini-watch"><div class="band bt"></div><div class="band bb"></div><div class="case"><span class="crown"></span><div class="screen">
+          <svg class="edge" viewBox="0 0 100 122" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="stepMask"><rect x="1.6" y="1.6" width="96.8" height="118.8" rx="21" fill="none" stroke="#fff" stroke-width="4" pathLength="100" stroke-dasharray="50 100"/></mask></defs><rect x="1.6" y="1.6" width="96.8" height="118.8" rx="21" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3" pathLength="100" stroke-dasharray="8.5 1.5"/><rect x="1.6" y="1.6" width="96.8" height="118.8" rx="21" fill="none" stroke="#6ec8ff" stroke-width="3" pathLength="100" stroke-dasharray="8.5 1.5" mask="url(#stepMask)"/></svg>
+          <div class="face on">
+            <div class="bar"><span class="clock" data-clock>14:32</span><span style="color:#6ec8ff">Steps</span></div>
+            <div class="row" style="margin-top:6%">
+              <div class="cell"><span class="lbl">Today</span><span class="mid">6,281</span></div>
+              <div class="cell"><span class="lbl">Distance</span><span class="mid">4.86</span></div>
+            </div>
+            <div class="pbar steps" style="--c:#6ec8ff"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+            <div class="chart-band"><div class="lbl">Heart, 15 min <b style="color:#ff8f4f">129</b></div>
+              <div class="cols" id="hrCols"></div>
+            </div>
+          </div>
+        </div></div></div>
+        <figcaption><b>Steps</b>Ten segments. Half the edge is today's step goal; the bar is distance; the columns are heart rate in zone colours.</figcaption>
+      </figure>
+      <figure>
+        <div class="watch mini-watch"><div class="band bt"></div><div class="band bb"></div><div class="case"><span class="crown"></span><div class="screen">
+          <svg class="edge" viewBox="0 0 100 122" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="glw" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="1.6" y="1.6" width="96.8" height="118.8" rx="21" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"/><rect x="1.6" y="1.6" width="96.8" height="118.8" rx="21" fill="none" stroke="#7ee0a8" stroke-width="1.6" stroke-linecap="round" pathLength="100" stroke-dasharray="0 50 38 100" filter="url(#glw)"/><rect x="1.6" y="1.6" width="96.8" height="118.8" rx="21" fill="none" stroke="#ffcf73" stroke-width="1.6" stroke-linecap="round" pathLength="100" stroke-dasharray="22 100" filter="url(#glw)"/></svg>
+          <div class="face on">
+            <div class="bar"><span class="clock" data-clock>14:32</span><span style="color:#7ee0a8">Town</span></div>
+            <div style="margin-top:6%"><div class="lbl">Time</div><div class="mid" style="font-size:calc(var(--w) * .15)">24:00<span class="lbl"> / 45</span></div></div>
+            <div class="pbar glow" style="--v:53%;--c:#ffcf73"><i></i></div>
+            <div class="chart-band"><div class="lbl">Pace <b>13:14 /km</b></div>
+              <svg viewBox="0 0 200 50" preserveAspectRatio="none"><path d="M0 30 C20 26 30 34 50 31 S80 22 100 26 S140 34 160 28 S190 24 200 25" fill="none" stroke="#c8f56a" stroke-width="2.4" stroke-linecap="round"/><circle cx="198" cy="25" r="3.5" fill="#fff"/></svg>
+            </div>
+          </div>
+        </div></div></div>
+        <figcaption><b>Glow</b>A hairline with a bright tip. A split edge shows time on one side and calories on the other, over a pace line.</figcaption>
+      </figure>
+    </div>
+    <div class="spec reveal">
+      <div><span class="k">Progress bars</span><p>Step goal, distance, time, climb, calories, floors, laps, heart rate, heart zones, time in zones, battery and more: 14 measures, each with your own goal.</p></div>
+      <div><span class="k">Edge ring</span><p>All the way round for one measure, or split into right and left halves for two.</p></div>
+      <div><span class="k">Charts</span><p>Elevation, heart rate coloured by zone, pace or pressure, as an area, a line or columns, for the whole walk or the last 15 minutes.</p></div>
+    </div>
   </div>
 </section>
 
@@ -530,17 +593,18 @@
   <div class="wrap">
     <div class="center">
       <span class="eyebrow reveal">Pricing</span>
-      <h2 class="reveal">Less than a <em>pub lunch.</em> Once a year.</h2>
-      <p class="lede reveal">Try everything free for 14 days, on your watch and your phone. One purchase covers both.</p>
+      <h2 class="reveal">Free to start. <em>Plus</em> for everything.</h2>
+      <p class="lede reveal">Walker Pro is free with the Classic screens. Walker Pro Plus unlocks the lot, for less than a pub lunch a year. Try Plus free for 14 days; one purchase covers your watch and your phone.</p>
     </div>
     <div class="plans">
       <div class="plan best reveal">
         <span class="ribbon">14 days free</span>
-        <h3>Annual</h3>
+        <h3>Plus, yearly</h3>
         <div class="price">£5.99<small>a year</small></div>
         <p class="per">That's 50p a month. Cancel any time in your App Store settings.</p>
         <ul>
-          <li>Every field and layout, including rain, daylight and history fields</li>
+          <li>Every field, layout and preset, and as many screens as you like</li>
+          <li>Progress bars, edge rings and live charts</li>
           <li>iPhone setup, walk history and insights</li>
           <li>Find nearby, GPX routes, Strava upload and FIT export</li>
           <li>New fields through the year</li>
@@ -548,11 +612,11 @@
         <a class="btn" href="#top">Start free trial</a>
       </div>
       <div class="plan reveal" style="--d:.06s">
-        <h3>Lifetime</h3>
+        <h3>Plus, lifetime</h3>
         <div class="price">£17.99<small>once</small></div>
         <p class="per">For walkers who'd rather not subscribe. Three years' worth, paid once, yours for good.</p>
         <ul>
-          <li>Everything in Annual, for good</li>
+          <li>Everything in Plus, for good</li>
           <li>Every future update included</li>
           <li>Same app on every watch and iPhone you own</li>
           <li>No renewals to remember</li>
@@ -560,6 +624,7 @@
         <a class="btn ghost" href="#top">Buy once</a>
       </div>
     </div>
+    <div class="free-note reveal"><b>Free, for good:</b> the Classic preset, up to four screens and five layouts, saved to Apple Health.</div>
     <p class="fine">UK prices including VAT. Prices in other countries are set by the App Store. Coming soon: buttons will link to the App Store at launch.</p>
   </div>
 </section>
@@ -574,7 +639,7 @@
       <details><summary>Which Apple Watch do I need?</summary><p>An Apple Watch running watchOS 26 or later, paired with an iPhone. Rain in the next hour needs a data connection on the watch or phone. Ultra owners get the Action button and depth fields too.</p></details>
       <details><summary>Will it sync to Strava and Garmin Connect?</summary><p>Walks recorded by Apple Workout reach Strava through Apple Health as normal. Walks recorded by Walker Pro can upload to Strava directly. Garmin Connect doesn't accept uploads from other apps, so Walker Pro exports a FIT file and shows you how to import it.</p></details>
       <details><summary>What happens to my data?</summary><p>It stays on your devices. Walks are saved to Apple Health and settings sync through your own iCloud. We don't run accounts, analytics or ads. The details are in our <a href="privacy/">privacy policy</a>.</p></details>
-      <details><summary>How many screens can I have?</summary><p>As many as you like. Add, remove and reorder them in the iPhone app, then flick up and down or turn the Digital Crown to move between them on a walk. Each screen can be airy, with one or two big numbers, or packed with up to eight fields.</p></details>
+      <details><summary>How many screens can I have?</summary><p>Up to four for free, and as many as you like with Plus. Add, remove and reorder them in the iPhone app, then flick up and down or turn the Digital Crown to move between them on a walk. Each screen can be airy, with one or two big numbers, or packed with up to eight fields.</p></details>
       <details><summary>How does Find nearby work?</summary><p>Ask the watch for the nearest pub, café, toilet, drinking water or bus stop, and it shows what's close with the distance and how long the detour adds. Pick one and an arrow points the way there, then back to where you left your route. Places come from Apple Maps, so it needs a data connection.</p></details>
     </div>
   </div>

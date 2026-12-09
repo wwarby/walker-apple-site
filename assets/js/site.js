@@ -162,3 +162,16 @@
   }
   heat.innerHTML = html;
 })();
+
+// ---------- Heart rate columns in zone colours ----------
+(() => {
+  const el = document.getElementById("hrCols");
+  if (!el) return;
+  const zone = (h) => (h < 105 ? "#6ec8ff" : h < 118 ? "#7ee0a8" : h < 130 ? "#ffcf73" : "#ff8f4f");
+  let html = "";
+  for (let i = 0; i < 30; i++) {
+    const h = 96 + 34 * Math.sin(i / 7) * Math.sin(i / 7) + (i % 3) * 3 + i * 0.6;
+    html += `<i style="height:${Math.round(((h - 85) / 60) * 100)}%;background:${zone(h)}"></i>`;
+  }
+  el.innerHTML = html;
+})();
