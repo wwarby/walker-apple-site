@@ -1,0 +1,31 @@
+// The website's and the iPhone app's back end: a Cloudflare Worker at walker-apple-api.wwarby.com. /contact checks the
+// web form's Turnstile token, /support takes the iPhone app's in-app support form; both email the message to William
+// through Resend. Deploy with `npx wrangler deploy` from this folder; set the two secrets once with
+// `npx wrangler secret put TURNSTILE_SECRET` and `... RESEND_API_KEY`.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "walker-apple-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  // Not api.walker-apple.wwarby.com: walker-apple.wwarby.com is a CNAME to GitHub Pages, so certificate authorities
+  // follow it to github.io's CAA records, which block Cloudflare's certificate. A first-level name uses wwarby.com's
+  // certificate.
+  "routes": [{ "pattern": "walker-apple-api.wwarby.com", "custom_domain": true }],
+  "vars": {
+    // Shared with the Garmin app on purpose: one support inbox for Walker everywhere
+    "TO_EMAIL": "walker-pro@wwarby.com",
+    "FROM_EMAIL": "Walker website <walker-apple-site@wwarby.com>",
+    // Pages allowed to post to the web form (browsers send the Origin header), and the hostnames Turnstile must report
+    "ALLOWED_ORIGINS": "https://walker-apple.wwarby.com",
+    "TURNSTILE_HOSTNAMES": "walker-apple.wwarby.com",
+    // Used in email subjects, so the shared inbox can tell this app from the Garmin one
+    "APP_NAME": "Walker"
+  },
+  "ratelimits": [
+    // At most 5 messages a minute from one IP address, across both routes, on top of Turnstile and the app header
+    { "name": "LIMITER", "namespace_id": "2101", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

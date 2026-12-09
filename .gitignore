@@ -1,0 +1,4 @@
+scratch/
+contact-worker/node_modules/
+contact-worker/.wrangler/
+.DS_Store
