@@ -1,8 +1,8 @@
-# walker-pro-apple-site
+# walker-apple-site
 
-The marketing website for **Walker Pro for Apple Watch and iPhone**, a walking sidecar that shows rich walk data live on the wrist and the story of every walk afterwards.
+The marketing website for **Walker for Apple Watch and iPhone**, a walking sidecar that shows rich walk data live on the wrist and the story of every walk afterwards.
 
-Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main` branch as it is, at https://walker-pro-apple.wwarby.com (`CNAME`; DNS is a CNAME to wwarby.github.io on Cloudflare, like walker-pro.wwarby.com).
+Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main` branch as it is, at https://walker-apple.wwarby.com (`CNAME`; DNS is a CNAME to wwarby.github.io on Cloudflare, like walker-pro.wwarby.com).
 
 | Path | What |
 | --- | --- |
