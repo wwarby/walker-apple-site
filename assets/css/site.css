@@ -502,3 +502,4 @@ footer a:hover { color: #fff; }
 .plus-tag { display: inline-block; vertical-align: middle; margin-left: 8px; font: 700 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; color: #1d0d00; background: linear-gradient(135deg, var(--gold), var(--ember)); }
 .free-note { max-width: 900px; margin: 22px auto 0; padding: 18px 24px; border-radius: 20px; border: 1px dashed var(--line-2); text-align: center; color: var(--soft); }
 .free-note b { color: var(--text); }
+.card .new.free { background: transparent; color: var(--moss); box-shadow: inset 0 0 0 1px rgba(126, 224, 168, .6); }
