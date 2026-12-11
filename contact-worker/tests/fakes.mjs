@@ -1,7 +1,7 @@
 // Shared fakes for the Worker tests: Turnstile, Resend and the rate limiter. Nothing here touches the network.
 
 export const env = {
-  TO_EMAIL: "walker-pro@wwarby.com",
+  TO_EMAIL: "walker-apple@wwarby.com",
   FROM_EMAIL: "Walker website <walker-apple-site@wwarby.com>",
   ALLOWED_ORIGINS: "https://walker-apple.wwarby.com",
   TURNSTILE_HOSTNAMES: "walker-apple.wwarby.com",
