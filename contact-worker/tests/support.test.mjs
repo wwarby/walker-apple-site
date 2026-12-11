@@ -36,7 +36,7 @@ test("emails the message with its details, Reply-To the sender", async () => {
   assert.deepEqual(json, { ok: true });
   assert.equal(calls.length, 1, "no Turnstile call");
   const [email] = emails();
-  assert.deepEqual(email.to, ["walker-pro@wwarby.com"]);
+  assert.deepEqual(email.to, ["walker-apple@wwarby.com"]);
   assert.equal(email.reply_to, "ann@example.com");
   assert.equal(email.subject, "[Walker app] Bug: Heart rate stops updating after ten minutes in sidecar mode.");
   for (const line of ["Email: ann@example.com", "About: Bug", "App: 1.0 (42)", "Device: iPhone16,2", "OS: iOS 26.1", "Locale: en_GB", "Screenshot: none"]) {

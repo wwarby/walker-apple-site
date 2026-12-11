@@ -31,7 +31,7 @@ test("sends the message with attachments to Resend", async () => {
   assert.equal(calls[0].init.body.get("secret"), "secret");
   assert.equal(calls[0].init.body.get("remoteip"), "203.0.113.7");
   const [email] = emails();
-  assert.deepEqual(email.to, ["walker-pro@wwarby.com"]);
+  assert.deepEqual(email.to, ["walker-apple@wwarby.com"]);
   assert.equal(email.from, "Walker website <walker-apple-site@wwarby.com>");
   assert.equal(email.reply_to, "ann@example.com");
   assert.equal(email.subject, "[Walker website] Bug: The map froze");
