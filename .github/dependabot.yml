@@ -1,0 +1,9 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /contact-worker
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
