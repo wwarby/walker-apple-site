@@ -28,7 +28,7 @@ Before launch: point the pricing and hero buttons at the App Store listing, and 
 The **Get in touch** form on the support page (`assets/js/contact.js`) posts to a Cloudflare Worker in
 `contact-worker/`, served at `https://walker-apple-api.wwarby.com/contact`. The Worker checks the form's Cloudflare
 Turnstile token (invisible, run when Send is pressed), then emails the message and up to 5 attachments (10 MB in all) to
-walker-pro@wwarby.com through Resend, with the sender's address as Reply-To when they give one. Name, email and device
+walker-apple@wwarby.com through Resend, with the sender's address as Reply-To when they give one. Name, email and device
 are optional; what it's about (bug, idea or question) and the message are required. It also has a honeypot field and
 allows 5 messages a minute per IP address. The Turnstile script (challenges.cloudflare.com) loads only when the visitor
 first focuses or touches the form.
@@ -39,7 +39,7 @@ optional base64 PNG or JPEG `screenshot` of up to 5 MB), and is protected by the
 `X-Walker-App: ios` header, strict size and type checks, and by refusing any request with an `Origin` header, so a web
 page can't use it to skip Turnstile. It sends no CORS headers. Replies are `{ "ok": true }` or
 `{ "ok": false, "error": "forbidden" | "invalid" | "too_big" | "rate" | "failed" }`. Emails from the two routes have
-subjects starting `[Walker website]` and `[Walker app]`, so they stand apart from the Garmin app's in the shared inbox.
+subjects starting `[Walker website]` and `[Walker app]`, so they are easy to filter.
 
 Tests for both routes, with Turnstile, Resend and the rate limiter faked: `cd contact-worker && node --test`. On
 `localhost` the page uses Turnstile's always-pass test key.

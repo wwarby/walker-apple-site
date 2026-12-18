@@ -14,13 +14,13 @@
   // certificate.
   "routes": [{ "pattern": "walker-apple-api.wwarby.com", "custom_domain": true }],
   "vars": {
-    // Shared with the Garmin app on purpose: one support inbox for Walker everywhere
-    "TO_EMAIL": "walker-pro@wwarby.com",
+    // Its own inbox (William, 2026-12-11), so it is never confused with the Garmin apps (walker@, walker-pro@)
+    "TO_EMAIL": "walker-apple@wwarby.com",
     "FROM_EMAIL": "Walker website <walker-apple-site@wwarby.com>",
     // Pages allowed to post to the web form (browsers send the Origin header), and the hostnames Turnstile must report
     "ALLOWED_ORIGINS": "https://walker-apple.wwarby.com",
     "TURNSTILE_HOSTNAMES": "walker-apple.wwarby.com",
-    // Used in email subjects, so the shared inbox can tell this app from the Garmin one
+    // Used in email subjects
     "APP_NAME": "Walker"
   },
   "ratelimits": [
