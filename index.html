@@ -39,7 +39,7 @@
     <a href="#insights">Insights</a>
     <a href="#pricing">Pricing</a>
   </nav>
-  <a class="btn sm" href="#pricing">Get it free</a>
+  <a class="btn sm" href="#pricing" data-placement="nav">Get it free</a>
 </header>
 
 <main id="main">
@@ -52,7 +52,7 @@
       <span class="eyebrow reveal">Walker for Apple Watch</span>
       <h1 id="hero-title" class="reveal" style="--d:.08s">Walk until the light <em>says&nbsp;so.</em></h1>
       <p class="lede reveal" style="--d:.16s">The walker's screen your Apple Watch was missing. Walker runs beside Apple Workout, Komoot or AllTrails and tells you what a walker needs to know: when to turn back before sunset, when the rain arrives, how much hill is left, and how today compares with last time.</p>
-      <div class="hero-cta reveal" style="--d:.24s">
+      <div class="hero-cta reveal" style="--d:.24s" data-placement="hero">
         <a class="btn" href="#pricing">Try 14 days free</a>
         <a class="btn ghost" href="#fields">See the fields</a>
       </div>
@@ -612,7 +612,7 @@
           <li>Find nearby, GPX routes and interval walking</li>
           <li>New fields through the year</li>
         </ul>
-        <a class="btn" href="#top">Start free trial</a>
+        <a class="btn" href="#top" data-placement="pricing-annual">Start free trial</a>
       </div>
       <div class="plan reveal" style="--d:.06s">
         <h3>Pro, lifetime</h3>
@@ -624,7 +624,7 @@
           <li>Same app on every watch and iPhone you own</li>
           <li>No renewals to remember</li>
         </ul>
-        <a class="btn ghost" href="#top">Buy once</a>
+        <a class="btn ghost" href="#top" data-placement="pricing-lifetime">Buy once</a>
       </div>
     </div>
     <div class="free-note reveal"><b>Free, for good:</b> record walks beside any app or on their own, saved to Apple Health. Two watch screens, five layouts and the everyday fields: distance, pace, time, heart rate and zones, steps, climb, calories, weather and more. Every walk in your history, with its map, splits and charts, plus your walking calendar, milestones and this month against last.</div>
@@ -641,7 +641,7 @@
       <details><summary>Does it have maps or plan routes?</summary><p>No, on purpose. Navigation apps already do that brilliantly. Import a GPX route from Komoot, Garmin Connect or any planner and Walker uses it for distance to go, height to climb and off-course warnings, while your map app keeps navigating.</p></details>
       <details><summary>Which Apple Watch do I need?</summary><p>An Apple Watch running watchOS 26 or later, paired with an iPhone. Rain in the next hour needs a data connection on the watch or phone. Ultra owners get the Action button and depth fields too.</p></details>
       <details><summary>Will it sync to Strava and Garmin Connect?</summary><p>Walks recorded by Apple Workout reach Strava through Apple Health as normal. Walks recorded by Walker can upload to Strava directly. Garmin Connect doesn't accept uploads from other apps, so Walker exports a FIT file and shows you how to import it.</p></details>
-      <details><summary>What happens to my data?</summary><p>It stays on your devices. Walks are saved to Apple Health and settings sync through your own iCloud. We don't run accounts, analytics or ads. The details are in our <a href="privacy/">privacy policy</a>.</p></details>
+      <details><summary>What happens to my data?</summary><p>It stays on your devices. Walks are saved to Apple Health and settings sync through your own iCloud. The app has no accounts, analytics or ads. The details are in our <a href="privacy/">privacy policy</a>.</p></details>
       <details><summary>How many screens can I have?</summary><p>Two for free, and as many as you like with Walker Pro. Add, remove and reorder them in the iPhone app, then flick up and down or turn the Digital Crown to move between them on a walk. Each screen can be airy, with one or two big numbers, or packed with up to eight fields.</p></details>
       <details><summary>How does Find nearby work?</summary><p>Ask the watch for the nearest pub, café, toilet, drinking water or bus stop, and it shows what's close with the distance and how long the detour adds. Pick one and an arrow points the way there, then back to where you left your route. Places come from Apple Maps, so it needs a data connection.</p></details>
     </div>
@@ -654,7 +654,7 @@
     <div class="moon reveal" aria-hidden="true"></div>
     <h2 class="reveal">Back before dark. <em>Every time.</em></h2>
     <p class="lede reveal">Walker for Apple Watch and iPhone. Coming soon to the App Store.</p>
-    <div class="hero-cta reveal"><a class="btn" href="#pricing">Try 14 days free</a><a class="btn ghost" href="support/">Get in touch</a></div>
+    <div class="hero-cta reveal" data-placement="finale"><a class="btn" href="#pricing">Try 14 days free</a><a class="btn ghost" href="support/">Get in touch</a></div>
   </div>
 </section>
 
@@ -674,5 +674,6 @@
 </footer>
 
 <script src="assets/js/site.js" defer></script>
+<script defer src="https://i.wwarby.com/s.js" data-site="walker-apple-site"></script>
 </body>
 </html>

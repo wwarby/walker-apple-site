@@ -17,11 +17,17 @@ Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main
 | `assets/fonts/` | Fraunces and Inter, variable, self-hosted, SIL Open Font License |
 | `assets/img/` | Icon, touch icon and social image |
 
-The site sets no cookies and loads nothing from other domains, which the privacy policy relies on. The one exception is Cloudflare Turnstile on the support page, loaded only once the visitor starts using the contact form, and the privacy policy says so. Keep it that way.
+The site sets no cookies and loads nothing from other domains, which the privacy policy relies on. Two exceptions, both in the privacy policy: Cloudflare Turnstile on the support page, loaded only once the visitor starts using the contact form, and William's own usage statistics. Keep it that way.
+
+## Usage analytics
+
+Every page loads `https://i.wwarby.com/s.js` with `data-site="walker-apple-site"` (William's `wwarby/usage-analytics`; rules in `skills/app-telemetry` in wwarby/claude-config). It sends `page_view`, `page_leave`, `outbound_click`, `support_click` (mailto links) and `not_found` (404 page, via its `analytics-page` meta tag) on its own, and `store_click` for any App Store link. `contact.js` sends `form_submit` (form `contact`, outcome `sent`, `offline`, `failed`, `captcha`, `rate`, `too_big`, `required`). The privacy page's "Usage statistics" section has the opt-out and opt-in links (`data-analytics-opt-out` / `-opt-in`) and a status line from `site.js`. No cookies; nothing on localhost.
+
+At launch, the nav, hero, pricing and finale buttons become App Store links. They already carry `data-placement` (`nav`, `hero`, `pricing-annual`, `pricing-lifetime`, `finale`). Give each link campaign tokens so App Store Connect shows which button sent each install: `?pt=<William's provider token>&ct=walker-apple-site-<placement>` (the provider token is shown by App Store Connect's campaign link generator).
 
 To preview locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
 
-Before launch: point the pricing and hero buttons at the App Store listing, and check the privacy policy against the app as built.
+Before launch: point the pricing and hero buttons at the App Store listing (with campaign tokens, see Usage analytics), and check the privacy policy against the app as built.
 
 ## Contact form
 
