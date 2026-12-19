@@ -1,4 +1,5 @@
-// Walker Pro marketing site: scroll sky, reveals, the live watch demo and the iPhone tabs. No tracking, no cookies.
+// Walker marketing site: scroll sky, reveals, the live watch demo and the iPhone tabs. No cookies; anonymous usage
+// statistics come from the usage-analytics script (i.wwarby.com/s.js), and the privacy page's status line is below.
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -174,4 +175,20 @@
     html += `<i style="height:${Math.round(((h - 85) / 60) * 100)}%;background:${zone(h)}"></i>`;
   }
   el.innerHTML = html;
+})();
+
+// Privacy page: say whether this browser's visits are counted, after the opt-out or opt-in link is used.
+(() => {
+  const status = document.getElementById("usage-status");
+  if (!status) return;
+  const show = () => {
+    if (navigator.globalPrivacyControl === true) status.textContent = "Global Privacy Control is on in this browser, so nothing is counted.";
+    else if (window.usage) status.textContent = window.usage.isOptedOut() ? "This browser's visits aren't counted." : "This browser's visits are counted anonymously.";
+  };
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest("[data-analytics-opt-out], [data-analytics-opt-in]")) return;
+    event.preventDefault();
+    setTimeout(show, 0);
+  });
+  window.addEventListener("load", show);
 })();

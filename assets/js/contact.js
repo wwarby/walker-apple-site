@@ -194,19 +194,24 @@
       data.set("cf-turnstile-response", token);
       data.set("page", location.href);
       for (const file of files) data.append("attachment", file, file.name);
+      // Anonymous usage statistics (i.wwarby.com/s.js): only whether the form went, never what it said.
+      const report = (outcome) => window.usage?.track("form_submit", { form: "contact", outcome });
       let response;
       try {
         response = await fetch(ENDPOINT, { method: "POST", body: data });
       } catch {
+        report("offline");
         showError("offline");
         return;
       }
       const result = await response.json().catch(() => ({ ok: false, error: "failed" }));
       if (!result.ok) {
         const known = { captcha: "captcha", too_big: "too_big", rate: "rate", invalid: "required" };
+        report(known[result.error] || "failed");
         showError(known[result.error] || "failed");
         return;
       }
+      report("sent");
       for (const p of sent.querySelectorAll("[data-when]")) p.hidden = (p.dataset.when === "reply") !== Boolean(email);
       form.reset();
       files = [];
